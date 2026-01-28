@@ -246,7 +246,7 @@ MIT License
 
 ## Author
 
-TP Student (student@example.com)
+GHEBACHE / DESHAYES / HAMROUNE
 
 ## Contributing
 
