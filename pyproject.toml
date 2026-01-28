@@ -1,0 +1,70 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tp-packaging-ng20"
+version = "0.1.0"
+description = "A package for working with 20 Newsgroups dataset and LDA topic modeling"
+readme = "README.md"
+requires-python = ">=3.8"
+license = {text = "MIT"}
+authors = [
+    {name = "TP Student", email = "student@example.com"}
+]
+keywords = ["nlp", "topic-modeling", "lda", "20-newsgroups", "machine-learning"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.8",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Topic :: Text Processing :: Linguistic",
+]
+dependencies = [
+    "scikit-learn>=1.0.0",
+    "numpy>=1.20.0",
+    "typer>=0.9.0",
+    "rich>=10.0.0",
+    "fastapi>=0.100.0",
+    "uvicorn>=0.20.0",
+    "plotly>=5.0.0",
+    "pydantic>=2.0.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0.0",
+    "hypothesis>=6.0.0",
+    "sphinx>=4.0.0",
+    "sphinx-rtd-theme>=1.0.0",
+]
+
+[project.scripts]
+# Legacy individual commands (backward compatibility)
+fetch-ng20 = "tp_packaging_ng20.fetch_ng20:main"
+train-lda = "tp_packaging_ng20.lda_utils.trainer:main"
+describe-doc = "tp_packaging_ng20.lda_utils.describer:main"
+count-lines = "tp_packaging_ng20.line_counter:main"
+# New unified CLI with subcommands
+ng20 = "tp_packaging_ng20.cli:main"
+# API server
+ng20-api = "tp_packaging_ng20.api:start_api"
+
+[project.urls]
+Homepage = "https://github.com/student/tp-packaging-ng20"
+Documentation = "https://github.com/student/tp-packaging-ng20/docs"
+Repository = "https://github.com/student/tp-packaging-ng20"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["tp_packaging_ng20*"]
+exclude = ["tests*"]
